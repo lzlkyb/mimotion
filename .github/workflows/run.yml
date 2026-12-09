@@ -2,7 +2,9 @@ name: 刷步数
 
 on:
   schedule:
-    - cron: '49 10,12,14 * * *'
+    - cron: '30 0 * * *'
+    - cron: '39 4 * * *'
+    - cron: '49 14 * * *'
   workflow_dispatch:
 
 jobs:

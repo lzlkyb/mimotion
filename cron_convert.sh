@@ -99,8 +99,8 @@ function persist_execute_log {
   if test -n "$new_cron_hours"; then
     cron_hours=$(hours_except_now "$new_cron_hours")
   fi
-  "${sed_prefix[@]}" -E "s/(- cron: ')[0-9]+( [^[:space:]]+ \* \* \*')/\1$((RANDOM % 59)) ${cron_hours} * * *'/g" .github/workflows/run.yml
-  current_cron=$(< .github/workflows/run.yml grep cron|awk '{print substr($0, index($0,$3))}')
+  # 固定执行时间：不再随机化分钟/小时，保留 run.yml 中用户指定的 cron
+  current_cron=$(< .github/workflows/run.yml grep cron|head -1|awk '{print substr($0, index($0,$3))}')
   {
     echo "next cron:"
     convert_utc_to_shanghai "$current_cron"
