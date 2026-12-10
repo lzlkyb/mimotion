@@ -5,6 +5,7 @@ on:
     - cron: '30 0 * * *'
     - cron: '39 4 * * *'
     - cron: '49 14 * * *'
+    - cron: '25 6 * * *' # 临时探针：验证 schedule 启用
   workflow_dispatch:
 
 jobs:
